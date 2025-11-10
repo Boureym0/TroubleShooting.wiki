@@ -34,11 +34,13 @@ Le bug vient donc que lorsqu'on tape une adresse DNS plutôt qu'une adresse ip. 
 
 ## Proposition de solution 
 
-Si on se rends sur le serveur DHCP afin de vérifier la config, on se rends vers le fichier de configuration et on entre dedans pour le vérifier :
+Si on se rends sur le serveur DHCP afin de vérifier la config, on se rends vers le fichier de configuration (**cd /etc/dhcp/**) et on entre dedans (**nano dhcpd.conf**) pour le vérifier :
+<img width="799" height="571" alt="image" src="https://github.com/user-attachments/assets/14b2c03c-f587-46d0-8604-8aea2b7f06d5" />
 
 
 On vérifie l'adressage IP du serveur DNS :  
-https://www.vqfit.com/products/vanquish-essential-stone-oversized-pullover-hoodie?_pos=284&_fid=94582e8a0&_ss=c
+<img width="767" height="444" alt="image" src="https://github.com/user-attachments/assets/3fe45004-da58-41fe-afa6-a857e827e391" />
+
 L'adressage renseigné dans le fichier de configuration n'est pas la bonne. L'adresse ip est sensé être 192.168.0.2 dans le fichier de configuration et l'adresse renseigné est 192.168.0.1.
 
 Le solution serait de changer dans le fichier de configuration l'adresse du serveur DNS.
