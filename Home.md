@@ -21,11 +21,11 @@ Les utilisateurs (autant employés que directions) n'ont pas accès à Internet 
 <img width="822" height="98" alt="image" src="https://github.com/user-attachments/assets/79ca98a4-d6bb-42b8-a23d-d80621a89af9" />
 L'adresse de la gateway est bonne
 
-* On tente un **ping **depuis le pc de la direction. D'après le problème initial, nous ne sommes pas sensés recevoir de réponse.
+* On tente un **ping** depuis le pc de la direction. D'après le problème initial, nous ne sommes pas sensés recevoir de réponse.
 <img width="717" height="242" alt="image" src="https://github.com/user-attachments/assets/a8d55f1d-49f1-4a7c-b6f6-0053dceff70d" />
 Lorsqu'on ping à l'extérieur du réseau, nous recevons des reponses, ce qui indique que nous avons bel et bien Internet. Le problème vient donc d'autre part.
 
-* On tente maintenant un **ping **vers **www.google.com**
+* On tente maintenant un **ping** vers **www.google.com**
 <img width="605" height="74" alt="image" src="https://github.com/user-attachments/assets/e3933199-bbc7-46f3-aa35-01dc36dadfe7" />
 Nous n'avons pas de réponses depuis le ping avec une adresse complète. Le problème viendrait donc plutot du résolveur DNS
 
