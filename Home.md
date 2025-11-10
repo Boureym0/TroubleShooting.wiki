@@ -10,7 +10,7 @@ Les utilisateurs (autant employés que directions) n'ont pas accès à Internet 
 
 ## Collecte de symptômes 
 * On sait qu'un informaticien est venu manipulé le serveur DHCP et que le problème est apparu depuis.
-* On lance tous les appareils et on lance le service dhcp. Celui ci est sensé se lancer et attribuer les adresses ip dans le range des configs aux périphériques du réseaux. On tape la commande **dhcpd -d **
+* On lance tous les appareils et on lance le service dhcp. Celui ci est sensé se lancer et attribuer les adresses ip dans le range des configs aux périphériques du réseaux. On tape la commande **dhcpd -d**
 <img width="811" height="580" alt="image" src="https://github.com/user-attachments/assets/0ddc0690-35ef-4cf8-ac84-15f42cdf414a" />
 2 demandes d'adresses IP sont émises et 2 adresses IP sont données ce qui est cohérent avec le nombre d'appareil sur le réseau (PC Direction et PC employés)
 
