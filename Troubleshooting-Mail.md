@@ -45,7 +45,7 @@ Observé : mutt affiche une erreur d’envoi, aucun mail reçu côté tutu.
 
 Déduction : le problème semble côté serveur SMTP, pas côté client.
 
-<screen 1>
+<img width="1726" height="595" alt="image" src="https://github.com/user-attachments/assets/402c754e-1085-4aaa-8ea1-b945daf5680a" />
 
 ### Logs Dovecot (IMAP)
 Machine : serveur mail 192.168.0.5.
