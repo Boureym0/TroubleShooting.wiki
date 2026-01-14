@@ -45,7 +45,8 @@ Observé : mutt affiche une erreur d’envoi, aucun mail reçu côté tutu.
 
 Déduction : le problème semble côté serveur SMTP, pas côté client.
 
-<img width="1726" height="595" alt="image" src="https://github.com/user-attachments/assets/402c754e-1085-4aaa-8ea1-b945daf5680a" />
+<img width="811" height="588" alt="image" src="https://github.com/user-attachments/assets/141a5923-8ee9-43fe-91b7-8072f332d14e" />
+
 
 ### Logs Dovecot (IMAP)
 Machine : serveur mail 192.168.0.5.
@@ -56,7 +57,9 @@ Observé : les logs montrent une connexion, login réussi, accès à la boîte e
 
 Déduction : IMAP fonctionne bien, les comptes existent et l’authentification marche.
 
-<screen 2>
+[message.txt](https://github.com/user-attachments/files/24614138/message.txt)
+
+
 
 ### Logs Postfix (SMTP)
 Machine : serveur mail.
@@ -172,3 +175,4 @@ tutu se connecte en IMAP et voit le mail de toto dans sa boîte.
 
 On peut donc conclure que le bug venait bien d’une mauvaise valeur de mynetworks dans la configuration de Postfix, et que la correction de ce paramètre remet le service mail en état de marche pour le réseau interne.
 ​
+***
