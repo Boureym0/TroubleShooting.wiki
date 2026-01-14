@@ -116,8 +116,8 @@ En regardant la config Postfix (/etc/postfix/main.cf), on trouve une valeur myne
 
 <img width="731" height="533" alt="image" src="https://github.com/user-attachments/assets/d77d5da1-509b-4496-b993-f2221881821f" />
 
-4. Proposition de solution
-Changements
+## 4. Proposition de solution
+### Changements
 But : autoriser le vrai réseau interne à utiliser le serveur comme relais, sans ouvrir le serveur à tout Internet.
 ​
 
@@ -141,7 +141,7 @@ Redémarrage du service Postfix pour appliquer la nouvelle config (par ex. syste
 Ainsi, seuls localhost et le réseau interne peuvent relayer, les autres réseaux restent refusés.
 ​
 
-Validation
+### Validation
 Pour vérifier que le problème est vraiment corrigé :
 ​
 
@@ -156,12 +156,12 @@ Envoyer un mail de toto@woodytoys.lab vers tutu@woodytoys.lab.
 Le mail part sans erreur et apparaît dans la boîte de tutu.
 
 
-Contrôle des logs Postfix
+### Contrôle des logs Postfix
 
 Les logs montrent un RCPT TO accepté (code 250) et le message accepté sans 554 5.7.1 pour les adresses du réseau interne.
 ​
 
-Wireshark
+### Wireshark
 
 La capture affiche maintenant tout le dialogue SMTP jusqu’au DATA et la réponse finale 250 OK.
 ​
@@ -169,7 +169,7 @@ La capture affiche maintenant tout le dialogue SMTP jusqu’au DATA et la répon
 <img width="1352" height="727" alt="image" src="https://github.com/user-attachments/assets/ea399813-3bfd-4d64-ae7f-80e840e4da0e" />
 
 
-Lecture côté destinataire
+### Lecture côté destinataire
 
 tutu se connecte en IMAP et voit le mail de toto dans sa boîte.
 
