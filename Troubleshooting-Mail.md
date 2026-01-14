@@ -71,7 +71,7 @@ Observé : rejet à la commande RCPT TO avec une erreur du type
 554 5.7.1 <tutu@woodytoys.lab>: Recipient address rejected: Access denied.
 ​
 
-<screen 3>
+[<screen 3](https://discord.com/channels/@me/1295405218330316872/1460984996952281221)
 
 Déduction : le serveur est accessible, mais la politique SMTP bloque le destinataire, probablement à cause d’un filtrage (réseaux autorisés, relais, etc.).
 ​
