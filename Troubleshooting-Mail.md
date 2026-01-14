@@ -71,7 +71,8 @@ Observé : rejet à la commande RCPT TO avec une erreur du type
 554 5.7.1 <tutu@woodytoys.lab>: Recipient address rejected: Access denied.
 ​
 
-[<screen 3](https://discord.com/channels/@me/1295405218330316872/1460984996952281221)
+[logs postfix.txt](https://github.com/user-attachments/files/24614215/logs.postfix.txt)
+
 
 Déduction : le serveur est accessible, mais la politique SMTP bloque le destinataire, probablement à cause d’un filtrage (réseaux autorisés, relais, etc.).
 ​
@@ -90,6 +91,8 @@ RCPT TO → réponse 554 5.7.1 Access denied
 
 Pas de phase DATA.
 ​
+<img width="799" height="216" alt="image" src="https://github.com/user-attachments/assets/6774b398-c5e7-409b-b7e6-97b3bee8a5c7" />
+
 
 Déduction : le blocage se fait exactement au moment de la vérification du destinataire, donc au niveau de la configuration Postfix, pas au niveau réseau bas niveau.
 ​
@@ -111,8 +114,7 @@ Du coup, Postfix refuse le destinataire pour ces clients, ce qui cause l’erreu
 
 En regardant la config Postfix (/etc/postfix/main.cf), on trouve une valeur mynetworks qui ne colle pas avec 192.168.0.0/24, et seulement 127.0.0.1 correctement défini.
 
-<screen 3>
-​
+<img width="731" height="533" alt="image" src="https://github.com/user-attachments/assets/d77d5da1-509b-4496-b993-f2221881821f" />
 
 4. Proposition de solution
 Changements
@@ -131,7 +133,7 @@ Modification de mynetworks pour coller à l’adresse du LAN :
 
 mynetworks = 127.0.0.1/8, 192.168.0.0/24.
 ​
-<screen 4>
+<img width="790" height="474" alt="image" src="https://github.com/user-attachments/assets/1c5d36cb-fd15-4bfb-8820-8b3c655fa255" />
 
 Redémarrage du service Postfix pour appliquer la nouvelle config (par ex. systemctl restart postfix).
 ​
@@ -149,29 +151,30 @@ Relancer mutt sur le poste direction.
 
 Envoyer un mail de toto@woodytoys.lab vers tutu@woodytoys.lab.
 
-<screen 5>
+<img width="1633" height="580" alt="image" src="https://github.com/user-attachments/assets/a1f35bcc-cde4-4cb7-8c48-51d1f30b71f8" />
 
 Le mail part sans erreur et apparaît dans la boîte de tutu.
 
-<screen 6>
 
 Contrôle des logs Postfix
 
 Les logs montrent un RCPT TO accepté (code 250) et le message accepté sans 554 5.7.1 pour les adresses du réseau interne.
 ​
-<qcreen 7>
 
 Wireshark
 
 La capture affiche maintenant tout le dialogue SMTP jusqu’au DATA et la réponse finale 250 OK.
 ​
-<screen 8>
+<img width="1911" height="808" alt="image" src="https://github.com/user-attachments/assets/df42f7bd-2e9f-4b45-a7cc-3fe713492a54" />
+<img width="1352" height="727" alt="image" src="https://github.com/user-attachments/assets/ea399813-3bfd-4d64-ae7f-80e840e4da0e" />
+
 
 Lecture côté destinataire
 
 tutu se connecte en IMAP et voit le mail de toto dans sa boîte.
 
-<screen 9>
+<img width="1974" height="989" alt="image" src="https://github.com/user-attachments/assets/357c9402-5ff8-4f12-b44e-df27aa47f724" />
+
 
 On peut donc conclure que le bug venait bien d’une mauvaise valeur de mynetworks dans la configuration de Postfix, et que la correction de ce paramètre remet le service mail en état de marche pour le réseau interne.
 ​
